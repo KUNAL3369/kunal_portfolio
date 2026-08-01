@@ -1,36 +1,30 @@
+# Kunal Prabhakar Portfolio
 
-# Kunal Prabhakar – Product Engineer Portfolio
+Live at https://kunal3369.github.io/kunal_portfolio/
 
-Product Engineer | AI Applications | Internal Tools
+This repository serves the deployed portfolio from the `main` branch root.
 
-Live: https://kunal3369.github.io/kunal_portfolio/
+## Structure
 
-Portfolio showcasing AI-powered applications, internal tools, and dashboard systems.
+- `/index.html`, `/assets`, `/pp.JPG` — production build output (what GitHub Pages serves)
+- `/web` — React source (Vite + React 19 + Tailwind CSS v4)
 
-What it shows:
+## Making changes
 
-- Production-style AI applications (RAG, automation, dashboards)
-- End-to-end system design and implementation
-- Real workflow solutions, not just UI
+```bash
+cd web
+npm install
+npm run dev        # local dev server
+npm run build      # builds to web/dist
+```
 
-Highlights:
+To deploy, copy the contents of `web/dist` to the repository root, commit, and push:
 
-- Built 4 complete systems with architecture flows
-- Focus on backend integration and data handling
-- Deployed to production with live demos
+```bash
+Copy-Item web/dist/* . -Recurse -Force
+git add -A
+git commit -m "deploy: <description>"
+git push
+```
 
-Tech: React, Next.js, TypeScript, Tailwind, Supabase, OpenAI, Node.js, MongoDB 
-
-
-## 📞 Contact
-
-- **Email**: [kunal.prabhakar3082@gmail.com](mailto:kunal.prabhakar3082@gmail.com)
-- **Phone**: +91 8894973105
-- **Location**: Delhi, India (Open to Relocate)
-- **LinkedIn**: [linkedin.com/in/prabhakarkunal](https://linkedin.com/in/prabhakarkunal)
-- **GitHub**: [github.com/KUNAL3369](https://github.com/KUNAL3369)
-- **Portfolio**: [kunal3369.github.io/kunal_portfolio/](https://kunal3369.github.io/kunal_portfolio/)
-
----
-
-© 2026 Kunal Prabhakar | Built with HTML, CSS, and JavaScript
+GitHub Pages rebuilds automatically from the `main` branch root.
