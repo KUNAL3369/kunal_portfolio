@@ -18,7 +18,6 @@ export default function Hero() {
   const textY = useTransform(smoothY, [-0.5, 0.5], [3, -3])
 
   const [reduced, setReduced] = useState(false)
-  const [btnIndex, setBtnIndex] = useState(0)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -41,14 +40,6 @@ export default function Hero() {
     el.addEventListener('mousemove', onMouse)
     return () => el.removeEventListener('mousemove', onMouse)
   }, [mouseX, mouseY, reduced])
-
-  useEffect(() => {
-    if (reduced) return
-    const id = window.setInterval(() => {
-      setBtnIndex(i => (i + 1) % 3)
-    }, 1100)
-    return () => window.clearInterval(id)
-  }, [reduced])
 
   const scrollToSystems = () => {
     document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' })
@@ -124,7 +115,7 @@ export default function Hero() {
               Python · FastAPI · TypeScript · LangGraph · PostgreSQL / pgvector
             </motion.p>
 
-            {/* CTA Buttons — cycling highlights + glowing hover */}
+            {/* CTA Buttons — glowing hover without cycling rail */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -133,22 +124,14 @@ export default function Hero() {
             >
               <button
                 onClick={scrollToSystems}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 text-[#090B10] text-[14px] font-semibold rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(52,211,153,0.55)] ${
-                  btnIndex === 0
-                    ? 'bg-[#4ADE80] shadow-[0_0_22px_rgba(52,211,153,0.5)]'
-                    : 'bg-[#34D399] shadow-[0_0_12px_rgba(52,211,153,0.22)] hover:bg-[#4ADE80]'
-                }`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#34D399] hover:bg-[#4ADE80] text-[#090B10] text-[14px] font-semibold rounded-lg shadow-[0_0_12px_rgba(52,211,153,0.22)] hover:shadow-[0_0_24px_rgba(52,211,153,0.55)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>View Projects</span>
                 <ArrowRight size={16} strokeWidth={1.5} />
               </button>
               <button
                 onClick={() => setResumeOpen(true)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_18px_rgba(52,211,153,0.35)] ${
-                  btnIndex === 1
-                    ? 'border border-[#34D399] text-[#34D399] shadow-[0_0_16px_rgba(52,211,153,0.3)]'
-                    : 'border border-[var(--border-hi)] bg-transparent text-[var(--fg)]'
-                }`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--border-hi)] bg-transparent text-[var(--fg)] text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_18px_rgba(52,211,153,0.35)]"
               >
                 <Eye size={16} strokeWidth={1.5} />
                 <span>Preview Résumé</span>
@@ -163,11 +146,7 @@ export default function Hero() {
               </a>
               <button
                 onClick={scrollToContact}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7C5CFC] hover:text-[#7C5CFC] hover:shadow-[0_0_18px_rgba(124,92,252,0.35)] ${
-                  btnIndex === 2
-                    ? 'border border-[#7C5CFC] text-[#7C5CFC] shadow-[0_0_16px_rgba(124,92,252,0.3)]'
-                    : 'border border-[var(--border)] bg-transparent text-[var(--fg-secondary-3)]'
-                }`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border)] bg-transparent text-[var(--fg-secondary-3)] text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7C5CFC] hover:text-[#7C5CFC] hover:shadow-[0_0_18px_rgba(124,92,252,0.35)]"
               >
                 <span>Contact</span>
               </button>
