@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { SystemData } from '../data/content'
 import { systems } from '../data/content'
 import { GitHubIcon } from './BrandIcons'
@@ -14,9 +14,9 @@ const statusColors: Record<string, string> = {
 }
 
 const sceneStyles: Record<string, { bg: string; fg: string; secondary: string; muted: string; accent: string; visual: string; caption: string }> = {
-  changeguard: { bg: '#0A0E14', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#34D399', visual: 'dark', caption: 'Deterministic Evaluation Pipeline' },
-  opsbridge: { bg: '#0E1118', fg: '#F4F7FB', secondary: '#B8C0CE', muted: '#7B8494', accent: '#FBBF24', visual: 'dark', caption: 'Retrieval & Approval Workflow' },
-  aigateway: { bg: '#090C12', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#22D3EE', visual: 'dark', caption: 'TypeScript Gateway & SDK Flow' },
+  changeguard: { bg: 'oklch(0.145 0.012 252)', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#34D399', visual: 'dark', caption: 'Deterministic Evaluation Pipeline' },
+  opsbridge: { bg: 'oklch(0.16 0.015 262)', fg: '#F4F7FB', secondary: '#B8C0CE', muted: '#7B8494', accent: '#FBBF24', visual: 'dark', caption: 'Retrieval & Approval Workflow' },
+  aigateway: { bg: 'oklch(0.135 0.013 245)', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#22D3EE', visual: 'dark', caption: 'TypeScript Gateway & SDK Flow' },
 }
 
 function SystemScene({ system, index, total, storeRef }: {
@@ -25,31 +25,28 @@ function SystemScene({ system, index, total, storeRef }: {
   total: number
   storeRef: (el: HTMLDivElement | null, index: number) => void
 }) {
-  const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion() ?? false
   const style = sceneStyles[system.id] || sceneStyles.changeguard
   const stColor = style.accent || statusColors[system.statusVariant] || '#34D399'
   const isLight = style.visual === 'light'
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.6])
-
   const renderVisual = () => {
     if (system.id === 'opsbridge') {
       return (
-        <div className="w-full max-w-[480px] mx-auto">
+        <div className="w-full max-w-[520px] mx-auto">
           <OpsBridgeArchitecture />
         </div>
       )
     }
-    if (system.id === 'aigateway') return <GatewayArchitecture />
+    if (system.id === 'aigateway') {
+      return (
+        <div className="w-full max-w-[680px] mx-auto">
+          <GatewayArchitecture />
+        </div>
+      )
+    }
     return (
-      <div className="w-full max-w-[480px] mx-auto">
+      <div className="w-full max-w-[520px] mx-auto">
         <ChangeGuardArchitecture />
       </div>
     )
@@ -57,16 +54,16 @@ function SystemScene({ system, index, total, storeRef }: {
 
   return (
     <div
-      ref={el => {
-        ref.current = el
-        storeRef(el, index)
-      }}
-      className="sticky"
-      style={{ top: `${72 + index * 4}px`, zIndex: index + 1 }}
+      ref={el => storeRef(el, index)}
+      className="relative"
     >
       <motion.section
-        style={reduced ? { background: style.bg } : { scale, opacity, background: style.bg }}
-        className="min-h-[calc(100vh-72px)] flex items-start relative overflow-hidden pt-16 md:pt-20 pb-10 md:pb-14 border-t border-white/[0.06]"
+        initial={reduced ? undefined : { opacity: 0, y: 18 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        style={{ background: style.bg }}
+        className="min-h-screen flex items-center relative pt-20 pb-16 md:py-24 border-t border-white/[0.06]"
       >
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 w-full relative z-10">
           <div className="flex items-center gap-3 mb-3">
@@ -126,6 +123,21 @@ function SystemScene({ system, index, total, storeRef }: {
                   ))}
                 </div>
               </div>
+
+              {system.id === 'aigateway' && (
+                <div className="mt-5 rounded-xl border border-white/10 bg-[#121722] p-4">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#768396] mb-2.5">
+                    <span>TypeScript SDK &amp; Unified Interface</span>
+                    <span className="text-[#22D3EE]">NODE.JS · FASTIFY</span>
+                  </div>
+                  <pre className="font-mono text-[11px] leading-relaxed text-[#E2E8F0] rounded-lg bg-[#0B0E14] p-3 border border-white/[0.06] overflow-x-auto">
+{`const res = await gateway.infer({
+  provider: "adapter",
+  messages: [{ role: "user", content: prompt }],
+}); // -> normalized response (+ streaming where supported)`}
+                  </pre>
+                </div>
+              )}
 
               <div className="flex items-center gap-3 mt-6">
                 {system.links.github && (
@@ -206,7 +218,7 @@ export default function SystemShowcase() {
       raf = 0
       let active = 0
       sceneRefs.current.forEach((el, i) => {
-        if (el && el.getBoundingClientRect().top <= 80) active = i
+        if (el && el.getBoundingClientRect().top <= 240) active = i
       })
       setActiveIndex(active)
     }
@@ -229,7 +241,7 @@ export default function SystemShowcase() {
 
   return (
     <section id="systems" className="relative">
-      <div className="sticky top-16 z-40 flex justify-center px-4 pt-2 pointer-events-none">
+      <div className="sticky top-16 md:top-5 z-40 flex justify-center px-4 pt-2 pointer-events-none">
         <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-[var(--border-hi)] bg-[var(--nav-bg)] backdrop-blur-md px-2 py-1.5">
           <span className="hidden sm:block text-xs font-mono text-[var(--fg-muted-2)] px-3">Systems</span>
           {systems.map((s, i) => (

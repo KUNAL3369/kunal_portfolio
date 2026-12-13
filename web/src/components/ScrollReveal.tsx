@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { type ReactNode } from 'react'
 
 interface Props {
@@ -20,13 +20,15 @@ export default function ScrollReveal({
   scale = 1,
   duration = 0.5,
 }: Props) {
+  const reduced = useReducedMotion() ?? false
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, x, y, scale }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      initial={reduced ? undefined : { opacity: 0, x, y, scale }}
+      whileInView={reduced ? undefined : { opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-60px 0px -40px 0px' }}
-      transition={{ duration, ease: [0.25, 0.1, 0.25, 1] as const, delay }}
+      transition={{ duration, ease: [0.16, 1, 0.3, 1] as const, delay }}
     >
       {children}
     </motion.div>

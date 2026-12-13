@@ -61,16 +61,17 @@ function DarkNode({ x, y, w, h, color, label, sub }: {
   )
 }
 
-function ScrollSvg({ width, height, children, label }: {
+function ScrollSvg({ width, height, children, label, maxHeightClass = 'max-h-[380px]' }: {
   width: number
   height: number
   children: ReactNode
   label: string
+  maxHeightClass?: string
 }) {
   return (
     <div className="overflow-x-auto overscroll-x-contain">
-      <div className="min-w-[520px] md:min-w-0">
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label={label}>
+      <div className="min-w-[460px] md:min-w-0">
+        <svg viewBox={`0 0 ${width} ${height}`} className={`w-full ${maxHeightClass} h-auto mx-auto`} role="img" aria-label={label}>
           {children}
         </svg>
       </div>
@@ -228,21 +229,7 @@ export function GatewayArchitecture() {
   ]
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl border border-white/10 bg-[#121722] p-4">
-        <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#768396] mb-3">
-          <span>TypeScript SDK &amp; Unified Interface</span>
-          <span className="text-[#22D3EE]">NODE.JS · FASTIFY</span>
-        </div>
-        <pre className="font-mono text-[11px] leading-relaxed text-[#E2E8F0] rounded-lg bg-[#0B0E14] p-3 border border-white/[0.06] overflow-x-auto">
-{`const res = await gateway.infer({
-  provider: "adapter",
-  messages: [{ role: "user", content: prompt }],
-}); // -> normalized response (+ streaming where supported)`}
-        </pre>
-      </div>
-
-      <ScrollSvg width={620} height={480} label="AI-Gateway TypeScript request flow">
+    <ScrollSvg width={620} height={480} label="AI-Gateway TypeScript request flow" maxHeightClass="max-h-[540px]">
       {baseEdges.map((d, i) => (
         <path key={i} d={d} fill="none" stroke="#FFFFFF" strokeOpacity={0.14} strokeWidth={1.3} />
       ))}
@@ -316,7 +303,6 @@ export function GatewayArchitecture() {
       <text x={505} y={456} textAnchor="middle" fill="#6B7688" fontSize={8.5} fontFamily="'JetBrains Mono', monospace">
         *STREAMING WHERE SUPPORTED
       </text>
-      </ScrollSvg>
-    </div>
+    </ScrollSvg>
   )
 }

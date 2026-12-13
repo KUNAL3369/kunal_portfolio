@@ -7,6 +7,7 @@ import Hero from './components/Hero'
 import StatementSection from './components/StatementSection'
 import SystemShowcase from './components/SystemShowcase'
 import Experience from './components/Experience'
+import Education from './components/Education'
 import ProjectGallery from './components/ProjectGallery'
 import StackSection from './components/StackSection'
 import ContactSection from './components/ContactSection'
@@ -29,6 +30,7 @@ function Home() {
       <SystemShowcase />
       <ResearchSection />
       <Experience />
+      <Education />
       <ProjectGallery />
       <StackSection />
       <CurrentFocus />
@@ -57,7 +59,7 @@ export default function App() {
       <Particles />
       <Cursor />
       <Navbar />
-      {renderRoute()}
+      <div className="md:pl-[232px]">{renderRoute()}</div>
     </>
   )
 }

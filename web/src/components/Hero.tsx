@@ -1,9 +1,12 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, lazy, Suspense } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { personal } from '../data/content'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import { ArrowRight, Download, Eye, Cpu, Terminal, Copy, Check } from 'lucide-react'
 import Modal from './Modal'
+
+const HeroCanvas = lazy(() => import('./HeroCanvas'))
+const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 
 export default function Hero() {
   const mouseX = useMotionValue(0)
@@ -60,7 +63,21 @@ export default function Hero() {
   }
 
   return (
-    <section id="hero" ref={sectionRef} className="min-h-screen pt-20 pb-14 flex items-center relative overflow-hidden bg-[var(--bg)]">
+    <section id="hero" ref={sectionRef} className="min-h-screen pt-20 md:pt-10 pb-14 flex items-center relative overflow-hidden bg-[var(--bg)]">
+      {/* Lazy-loaded Three.js 3D AI Topology Scene */}
+      <Suspense fallback={null}>
+        <HeroCanvas />
+      </Suspense>
+      {/* Subtle readability scrim behind left editorial text */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 80% at 24% 50%, color-mix(in oklch, var(--bg) 88%, transparent) 0%, transparent 100%)',
+        }}
+      />
+
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 lg:gap-12 items-center">
 
@@ -72,7 +89,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: EXPO_OUT }}
               className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.18em] uppercase text-[#34D399] mb-5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
@@ -82,7 +99,7 @@ export default function Hero() {
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EXPO_OUT }}
               className="text-[clamp(36px,5.8vw,68px)] font-bold leading-[1.04] tracking-[-0.03em] sm:whitespace-nowrap text-[var(--fg-strong)] mb-4"
             >
               Kunal Prabhakar
@@ -91,7 +108,7 @@ export default function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
+              transition={{ duration: 0.6, delay: 0.16, ease: EXPO_OUT }}
               className="text-[17px] md:text-[18px] font-medium text-[#34D399] leading-relaxed mb-4"
             >
               {personal.headline}
@@ -100,8 +117,8 @@ export default function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22 }}
-              className="text-[15px] text-[var(--fg-secondary-3)] leading-relaxed mb-6 max-w-[640px]"
+              transition={{ duration: 0.6, delay: 0.22, ease: EXPO_OUT }}
+              className="text-[15px] text-[var(--fg-secondary-3)] leading-relaxed mb-6 max-w-[65ch]"
             >
               {personal.description}
             </motion.p>
@@ -109,7 +126,7 @@ export default function Hero() {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.28 }}
+              transition={{ duration: 0.6, delay: 0.28, ease: EXPO_OUT }}
               className="font-mono text-[12px] text-[var(--fg-muted-3)] mb-8"
             >
               Python · FastAPI · TypeScript · LangGraph · PostgreSQL / pgvector
@@ -119,7 +136,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.32 }}
+              transition={{ duration: 0.6, delay: 0.32, ease: EXPO_OUT }}
               className="flex flex-wrap items-center gap-3 mb-8"
             >
               <button
