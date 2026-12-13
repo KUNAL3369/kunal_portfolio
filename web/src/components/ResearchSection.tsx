@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, FileText } from 'lucide-react'
 import { publications } from '../data/content'
 import ScrollReveal from './ScrollReveal'
 
@@ -10,21 +10,12 @@ const labels = [
 
 export default function ResearchSection() {
   return (
-    <section id="research" className="py-20 md:py-28 relative bg-[#F2F0EA] light-section overflow-hidden">
-      <div className="absolute inset-0 bg-grid-light pointer-events-none" />
-
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative z-10">
-        <div className="mb-12 md:mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+    <section id="research" className="py-20 md:py-24 bg-[#F2F0EA] light-section">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="mb-10 md:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-mono text-[#7C5CFC] tracking-widest uppercase">Applied AI Research</span>
-              <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-[#9CA3AF] tracking-widest uppercase">
-                Research
-                <ArrowRight size={11} />
-                Publication
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[0.95] mt-3 text-[#1A1D24]">
+            <p className="text-[13px] font-medium text-[#059669]">Applied AI research</p>
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.04] mt-2 text-[#1A1D24]">
               Research &amp; Publications
             </h2>
           </div>
@@ -35,8 +26,8 @@ export default function ResearchSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {publications.map((pub, i) => (
-            <ScrollReveal key={pub.id} delay={i * 0.08}>
-              <article className="h-full flex flex-col bg-white rounded-2xl p-6 md:p-8 shadow-[0_8px_40px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_50px_rgba(0,0,0,0.1)]">
+            <ScrollReveal key={pub.id} delay={i * 0.06}>
+              <article className="h-full flex flex-col bg-white rounded-xl p-6 md:p-7 border border-[rgba(0,0,0,0.07)] shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#7C5CFC]/10 text-[#7C5CFC] tracking-widest uppercase">
                     {pub.type}
@@ -74,7 +65,7 @@ export default function ResearchSection() {
                     href={pub.paperUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium text-[#F5F7FA] bg-[#7C5CFC] hover:bg-[#8D73FF] transition-colors"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium text-[#F5F7FA] bg-[#7C5CFC] hover:bg-[#8D73FF] hover:shadow-[0_0_16px_rgba(124,92,252,0.45)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <FileText size={13} />
                     Read Paper

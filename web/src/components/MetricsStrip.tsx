@@ -1,7 +1,7 @@
 const metrics = [
-  { value: '30+', label: 'Projects' },
-  { value: '5+', label: 'Production AI Apps' },
-  { value: '2', label: 'AI Platforms' },
+  { value: '3 Flagship', label: 'AI Systems' },
+  { value: 'RAG & Eval', label: 'Reliability Focus' },
+  { value: 'Full-Stack', label: 'Python · TypeScript' },
   { value: 'End-to-End', label: 'Delivery' },
 ]
 

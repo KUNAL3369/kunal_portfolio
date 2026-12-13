@@ -11,7 +11,6 @@ import ProjectGallery from './components/ProjectGallery'
 import StackSection from './components/StackSection'
 import ContactSection from './components/ContactSection'
 import WhatIBuild from './components/WhatIBuild'
-import MetricsStrip from './components/MetricsStrip'
 import EngineeringPrinciples from './components/EngineeringPrinciples'
 import CurrentFocus from './components/CurrentFocus'
 import NowPage from './components/NowPage'
@@ -25,7 +24,6 @@ function Home() {
     <>
       <Hero />
       <WhatIBuild />
-      <MetricsStrip />
       <StatementSection />
       <EngineeringPrinciples />
       <SystemShowcase />

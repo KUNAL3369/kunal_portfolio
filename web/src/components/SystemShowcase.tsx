@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import type { SystemData } from '../data/content'
 import { systems } from '../data/content'
 import { GitHubIcon } from './BrandIcons'
-import { AgentForgeArchitecture, GatewayArchitecture, JobHuntVisual } from './SystemArchitectureVisuals'
+import { ChangeGuardArchitecture, OpsBridgeArchitecture, GatewayArchitecture } from './SystemArchitectureVisuals'
 import ArchitectureDeepDive from './ArchitectureDeepDive'
 import { navigate } from '../lib/router'
 
@@ -13,10 +13,10 @@ const statusColors: Record<string, string> = {
   building: '#FBBF24',
 }
 
-const sceneStyles: Record<string, { bg: string; fg: string; secondary: string; muted: string; visual: string; caption: string }> = {
-  agentforge: { bg: '#0B0C10', fg: '#F4F7FB', secondary: '#A8B3C3', muted: '#6B7688', visual: 'dark', caption: 'System Architecture' },
-  aigateway: { bg: '#14101F', fg: '#F4F7FB', secondary: '#B8AFF5', muted: '#7A7099', visual: 'violet', caption: 'Request Flow' },
-  jobhunt: { bg: '#F2F0EA', fg: '#1A1D24', secondary: '#5A5F6B', muted: '#9CA3AF', visual: 'light', caption: 'The Workflow' },
+const sceneStyles: Record<string, { bg: string; fg: string; secondary: string; muted: string; accent: string; visual: string; caption: string }> = {
+  changeguard: { bg: '#0A0E14', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#34D399', visual: 'dark', caption: 'Deterministic Evaluation Pipeline' },
+  opsbridge: { bg: '#0E1118', fg: '#F4F7FB', secondary: '#B8C0CE', muted: '#7B8494', accent: '#FBBF24', visual: 'dark', caption: 'Retrieval & Approval Workflow' },
+  aigateway: { bg: '#090C12', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#22D3EE', visual: 'dark', caption: 'TypeScript Gateway & SDK Flow' },
 }
 
 function SystemScene({ system, index, total, storeRef }: {
@@ -27,8 +27,8 @@ function SystemScene({ system, index, total, storeRef }: {
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion() ?? false
-  const style = sceneStyles[system.id] || sceneStyles.agentforge
-  const stColor = statusColors[system.statusVariant] || '#718096'
+  const style = sceneStyles[system.id] || sceneStyles.changeguard
+  const stColor = style.accent || statusColors[system.statusVariant] || '#34D399'
   const isLight = style.visual === 'light'
 
   const { scrollYProgress } = useScroll({
@@ -40,11 +40,17 @@ function SystemScene({ system, index, total, storeRef }: {
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.6])
 
   const renderVisual = () => {
+    if (system.id === 'opsbridge') {
+      return (
+        <div className="w-full max-w-[480px] mx-auto">
+          <OpsBridgeArchitecture />
+        </div>
+      )
+    }
     if (system.id === 'aigateway') return <GatewayArchitecture />
-    if (system.id === 'jobhunt') return <JobHuntVisual />
     return (
       <div className="w-full max-w-[480px] mx-auto">
-        <AgentForgeArchitecture />
+        <ChangeGuardArchitecture />
       </div>
     )
   }
@@ -60,16 +66,8 @@ function SystemScene({ system, index, total, storeRef }: {
     >
       <motion.section
         style={reduced ? { background: style.bg } : { scale, opacity, background: style.bg }}
-        className="min-h-[calc(100vh-72px)] flex items-start relative overflow-hidden pt-0 pb-8 md:pb-12"
+        className="min-h-[calc(100vh-72px)] flex items-start relative overflow-hidden pt-16 md:pt-20 pb-10 md:pb-14 border-t border-white/[0.06]"
       >
-        <div className={`absolute inset-0 pointer-events-none ${isLight ? 'bg-grid-light' : 'bg-grid'}`} />
-        {!isLight && (
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{ background: `radial-gradient(ellipse at ${index % 2 === 0 ? '25%' : '75%'} 20%, ${stColor}12 0%, transparent 55%)` }}
-          />
-        )}
-
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 w-full relative z-10">
           <div className="flex items-center gap-3 mb-3">
             <span className="text-[11px] font-mono tracking-widest" style={{ color: style.muted }}>
@@ -81,31 +79,49 @@ function SystemScene({ system, index, total, storeRef }: {
 
           <div className="flex flex-col xl:flex-row xl:items-start gap-6 xl:gap-12">
             <div className="flex-1 min-w-0 max-w-[540px]">
-              <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.98]" style={{ color: style.fg }}>
+              <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.04]" style={{ color: style.fg }}>
                 {system.title}
               </h2>
               <p className="text-sm md:text-base mt-2 font-medium" style={{ color: style.secondary }}>{system.subtitle}</p>
 
-              <p className="text-[14px] md:text-[15px] mt-4 leading-relaxed max-w-[520px]" style={{ color: style.secondary }}>
+              <p className="text-[15px] mt-4 leading-relaxed max-w-[520px]" style={{ color: style.secondary }}>
                 {system.problem}
               </p>
 
+              <div className="mt-6">
+                <h4 className="text-[12px] font-medium mb-2.5" style={{ color: style.muted }}>
+                  Key capabilities
+                </h4>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                  {system.capabilities.map(c => (
+                    <li
+                      key={c}
+                      className="flex items-start gap-2 text-[13px] leading-snug"
+                      style={{ color: style.secondary }}
+                    >
+                      <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ background: stColor }} />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="mt-5">
-                <h4 className="text-[10px] font-mono tracking-widest uppercase mb-2" style={{ color: style.muted }}>
-                  What It Handles
+                <h4 className="text-[12px] font-medium mb-2" style={{ color: style.muted }}>
+                  Technology
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
-                  {system.capabilities.slice(0, 6).map(c => (
+                  {system.tech.map(t => (
                     <span
-                      key={c}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded-md"
+                      key={t}
+                      className="text-[12px] font-mono px-2.5 py-0.5 rounded-md"
                       style={{
                         color: style.secondary,
-                        background: isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)',
-                        border: isLight ? '1px solid rgba(0,0,0,0.08)' : '1px solid rgba(255,255,255,0.08)',
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid rgba(255,255,255,0.08)',
                       }}
                     >
-                      {c}
+                      {t}
                     </span>
                   ))}
                 </div>
@@ -117,7 +133,7 @@ function SystemScene({ system, index, total, storeRef }: {
                     href={system.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors"
+                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.35)]"
                     style={{
                       color: style.fg,
                       background: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)',
@@ -133,7 +149,7 @@ function SystemScene({ system, index, total, storeRef }: {
                     href={system.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors"
+                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(124,92,252,0.5)]"
                     style={{ color: '#FFFFFF', background: '#7C5CFC' }}
                   >
                     Live Demo <span>→</span>
@@ -142,7 +158,7 @@ function SystemScene({ system, index, total, storeRef }: {
                 {system.links.caseStudy && (
                   <button
                     onClick={() => navigate(system.links.caseStudy)}
-                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors"
+                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.35)]"
                     style={{
                       color: style.fg,
                       background: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)',
@@ -164,17 +180,9 @@ function SystemScene({ system, index, total, storeRef }: {
             </div>
 
             <div className="flex-1 min-w-0">
-              {system.id === 'agentforge' || system.id === 'aigateway' ? (
-                <h3 className="mb-1 text-center text-2xl font-bold tracking-[-0.02em]" style={{ color: style.fg }}>
-                  {style.caption}
-                </h3>
-              ) : (
-                <div className="mb-2">
-                  <span className="text-[10px] font-mono tracking-widest uppercase" style={{ color: style.muted }}>
-                    {style.caption}
-                  </span>
-                </div>
-              )}
+              <h3 className="mb-3 text-center text-lg font-medium tracking-[-0.01em]" style={{ color: style.fg }}>
+                {style.caption}
+              </h3>
               {renderVisual()}
             </div>
           </div>
@@ -222,20 +230,20 @@ export default function SystemShowcase() {
   return (
     <section id="systems" className="relative">
       <div className="sticky top-16 z-40 flex justify-center px-4 pt-2 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[var(--border-hi)] bg-[var(--nav-bg)] backdrop-blur-xl px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-          <span className="hidden sm:block text-xs font-mono text-[var(--fg-muted-2)] tracking-widest uppercase px-3">Systems</span>
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-[var(--border-hi)] bg-[var(--nav-bg)] backdrop-blur-md px-2 py-1.5">
+          <span className="hidden sm:block text-xs font-mono text-[var(--fg-muted-2)] px-3">Systems</span>
           {systems.map((s, i) => (
             <button
               key={s.id}
               onClick={() => scrollToScene(i)}
               aria-pressed={activeIndex === i}
-              className={`flex items-center gap-2 rounded-full px-3.5 sm:px-5 py-1.5 text-sm font-mono transition-all duration-300 ${
+              className={`flex items-center gap-2 rounded-full px-3.5 sm:px-4 py-1 text-[13px] font-mono transition-all duration-300 ${
                 activeIndex === i
-                  ? 'bg-[#7C5CFC] text-white shadow-[0_0_16px_rgba(124,92,252,0.5)]'
-                  : 'text-[var(--fg-secondary-2)] hover:text-[var(--fg-soft)] hover:bg-[var(--control)]'
+                  ? 'bg-[#34D399] text-[#090B10] shadow-[0_0_16px_rgba(52,211,153,0.45)]'
+                  : 'text-[var(--fg-secondary-2)] hover:text-[#34D399] hover:bg-[var(--control)]'
               }`}
             >
-              <span className="text-xs opacity-70">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-xs opacity-70 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <span className="hidden md:inline">{s.title.replace(' AI', '')}</span>
             </button>
           ))}

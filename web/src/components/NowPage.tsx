@@ -23,7 +23,7 @@ export default function NowPage() {
             What I&apos;m working on.
           </h1>
           <p className="text-sm md:text-base text-[var(--fg-muted)] mt-4 leading-relaxed">
-            Inspired by Derek Sivers&apos; now pages — a snapshot of my current focus. Last updated August 2026.
+            Inspired by Derek Sivers&apos; now pages — a snapshot of my current focus. Last updated December 2026.
           </p>
         </ScrollReveal>
 

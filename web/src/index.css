@@ -32,16 +32,16 @@
 }
 
 :root {
-  --bg: #090B10;
-  --bg-2: #0B0C10;
-  --bg-3: #0F111B;
-  --bg-4: #14101F;
-  --bg-5: #070A0D;
-  --nav-bg: rgba(9, 11, 16, 0.85);
-  --drawer-bg: rgba(9, 11, 16, 0.95);
-  --surface: #151A23;
-  --surface-2: #0F131A;
-  --surface-3: #11151D;
+  --bg: #0A0D12;
+  --bg-2: #0D1117;
+  --bg-3: #10151D;
+  --bg-4: #121822;
+  --bg-5: #080A0E;
+  --nav-bg: rgba(10, 13, 18, 0.88);
+  --drawer-bg: rgba(10, 13, 18, 0.96);
+  --surface: #131922;
+  --surface-2: #0F141C;
+  --surface-3: #141B25;
   --surface-4: #10171F;
   --control: rgba(255, 255, 255, 0.06);
   --control-soft: rgba(255, 255, 255, 0.04);
@@ -123,7 +123,12 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: rgba(124, 92, 252, 0.25); color: var(--fg); }
+::selection { background: rgba(52, 211, 153, 0.25); color: var(--fg); }
+
+:focus-visible {
+  outline: 2px solid #34D399;
+  outline-offset: 2px;
+}
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }

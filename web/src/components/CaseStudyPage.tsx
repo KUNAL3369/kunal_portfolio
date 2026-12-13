@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, GitBranch, Scale, Sparkles } from 'lucide-react'
 import type { SystemData } from '../data/content'
-import { systems, deepDives, caseStudyCopy } from '../data/content'
+import { systems, deepDives, caseStudyCopy, personal } from '../data/content'
 import { navigate } from '../lib/router'
 import ScrollReveal from './ScrollReveal'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
@@ -27,6 +27,10 @@ export default function CaseStudyPage({ id }: { id: string }) {
       </div>
     )
   }
+
+  const currentIndex = systems.findIndex(s => s.id === system.id)
+  const prevSystem = currentIndex > 0 ? systems[currentIndex - 1] : null
+  const nextSystem = currentIndex >= 0 && currentIndex < systems.length - 1 ? systems[currentIndex + 1] : null
 
   const dive = deepDives[system.id]
   const copy = caseStudyCopy[system.id]
@@ -139,16 +143,39 @@ export default function CaseStudyPage({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="mt-16 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <a href="mailto:hello@kunalp.com" className="text-[13px] font-mono text-[var(--fg-muted)] hover:text-[#7C5CFC] transition-colors">
-            hello@kunalp.com
+        <div className="mt-14 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          {prevSystem ? (
+            <button
+              onClick={() => navigate(`/case-study/${prevSystem.id}`)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-left"
+            >
+              <ArrowLeft size={14} />
+              <span>Previous: {prevSystem.title}</span>
+            </button>
+          ) : (
+            <div />
+          )}
+          {nextSystem && (
+            <button
+              onClick={() => navigate(`/case-study/${nextSystem.id}`)}
+              className="flex items-center justify-end gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-right"
+            >
+              <span>Next: {nextSystem.title}</span>
+              <ArrowRight size={14} />
+            </button>
+          )}
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <a href={`mailto:${personal.email}`} className="text-[13px] font-mono text-[var(--fg-muted)] hover:text-[#7C5CFC] transition-colors">
+            {personal.email}
           </a>
           <div className="flex items-center gap-3">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+            <a href={personal.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
               className="text-[var(--fg-muted)] hover:text-[#7C5CFC] transition-colors">
               <GitHubIcon size={16} />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
               className="text-[var(--fg-muted)] hover:text-[#7C5CFC] transition-colors">
               <LinkedInIcon size={16} />
             </a>
