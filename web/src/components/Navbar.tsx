@@ -1,10 +1,11 @@
 import { useState, useEffect, type CSSProperties } from 'react'
 import { personal } from '../data/content'
-import { Menu, X, Layers, Briefcase, GraduationCap, Cpu, Mail, FileText } from 'lucide-react'
+import { Menu, X, Compass, Layers, Briefcase, GraduationCap, Cpu, Mail, FileText } from 'lucide-react'
 import { navigate, useHashRoute } from '../lib/router'
 import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
+  { id: 'hero', label: 'Overview', icon: Compass, color: '#FB923C' },
   { id: 'systems', label: 'Projects', icon: Layers, color: '#34D399' },
   { id: 'experience', label: 'Experience', icon: Briefcase, color: '#22D3EE' },
   { id: 'education', label: 'Education', icon: GraduationCap, color: '#A78BFA' },
@@ -30,7 +31,7 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sectionIds = ['hero', 'systems', 'research', 'experience', 'education', 'projects', 'stack', 'contact']
+    const sectionIds = ['hero', 'build', 'principles', 'systems', 'research', 'experience', 'education', 'projects', 'stack', 'contact']
     const els = sectionIds.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
 
     const observer = new IntersectionObserver(
@@ -38,7 +39,9 @@ export default function Navbar() {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const id = entry.target.id
-            if (id === 'projects' || id === 'research') {
+            if (id === 'build' || id === 'principles') {
+              setActiveSection('hero')
+            } else if (id === 'projects' || id === 'research') {
               setActiveSection('systems')
             } else {
               setActiveSection(id)
@@ -79,7 +82,7 @@ export default function Navbar() {
           {/* Brand Logo */}
           <button
             onClick={() => (isOnPage('/') ? scrollTo('hero') : navigate('/'))}
-            className="w-full flex items-center justify-between font-mono text-[15px] font-medium text-[var(--fg)] px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]/50 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.4)] hover:text-[#34D399]"
+            className="w-full flex items-center justify-between font-mono text-[15px] font-medium text-[var(--fg)] px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]/50 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:shadow-[0_0_16px_rgba(255,255,255,0.45)] hover:text-white"
             aria-label="Home"
           >
             <span className="flex items-center">
@@ -158,7 +161,7 @@ export default function Navbar() {
         <div className="px-5 flex items-center justify-between h-16">
           <button
             onClick={() => (isOnPage('/') ? scrollTo('hero') : navigate('/'))}
-            className="font-mono text-[15px] font-medium text-[var(--fg)] px-2.5 py-1.5 rounded-lg border border-transparent transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.4)] hover:text-[#34D399] flex items-center"
+            className="font-mono text-[15px] font-medium text-[var(--fg)] px-2.5 py-1.5 rounded-lg border border-transparent transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:shadow-[0_0_16px_rgba(255,255,255,0.45)] hover:text-white flex items-center"
             aria-label="Home"
           >
             <span className="text-[var(--fg-muted)]">[</span>
