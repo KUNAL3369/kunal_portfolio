@@ -33,7 +33,7 @@ function SystemScene({ system, index, total, storeRef }: {
   const renderVisual = () => {
     if (system.id === 'opsbridge') {
       return (
-        <div className="w-full max-w-[520px] mx-auto">
+        <div className="w-full max-w-[680px] mx-auto">
           <OpsBridgeArchitecture />
         </div>
       )
@@ -46,7 +46,7 @@ function SystemScene({ system, index, total, storeRef }: {
       )
     }
     return (
-      <div className="w-full max-w-[520px] mx-auto">
+      <div className="w-full max-w-[680px] mx-auto">
         <ChangeGuardArchitecture />
       </div>
     )
@@ -123,6 +123,64 @@ function SystemScene({ system, index, total, storeRef }: {
                   ))}
                 </div>
               </div>
+
+              {system.id === 'changeguard' && (
+                <div className="mt-5 rounded-xl border border-white/10 bg-[#121722] p-4">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#768396] mb-2.5">
+                    <span>Field-Level Comparison (Synthetic Invoice Fixture)</span>
+                    <span className="text-[#34D399]">25 FIXTURES</span>
+                  </div>
+                  <div className="space-y-1.5 font-mono text-[11px]">
+                    {[
+                      { field: 'invoice_number', baseline: 'INV-2048', candidate: 'INV-2048', status: 'MATCH', color: '#34D399' },
+                      { field: 'vendor_tax_id', baseline: '27AABCU9603R1ZM', candidate: '27AABCU9603R1ZM', status: 'MATCH', color: '#34D399' },
+                      { field: 'total_amount', baseline: '14250.00', candidate: '1425.00', status: 'REGRESSION', color: '#FBBF24' },
+                    ].map(row => (
+                      <div
+                        key={row.field}
+                        className="grid grid-cols-[1.2fr_1fr_1fr_auto] gap-2 items-center rounded-lg bg-[#0B0E14] px-3 py-1.5 border border-white/[0.06]"
+                      >
+                        <span className="text-[#F4F7FB] truncate">{row.field}</span>
+                        <span className="text-[#94A3B8] truncate">{row.baseline}</span>
+                        <span className="text-[#E2E8F0] truncate">{row.candidate}</span>
+                        <span
+                          className="text-[10px] px-2 py-0.5 rounded font-semibold"
+                          style={{ color: row.color, background: `${row.color}18` }}
+                        >
+                          {row.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {system.id === 'opsbridge' && (
+                <div className="mt-5 rounded-xl border border-white/10 bg-[#121722] p-4">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#7B8494] mb-2.5">
+                    <span>Approval &amp; Simulated Execution Record</span>
+                    <span className="text-[#FBBF24]">SIMULATED (APPEND-ONLY)</span>
+                  </div>
+                  <div className="space-y-1.5 font-mono text-[11px] rounded-lg bg-[#0B0E14] p-3 border border-white/[0.06]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#7B8494]">retrieval_source</span>
+                      <span className="text-[#22D3EE]">pgvector · evidence-backed</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#7B8494]">human_approval</span>
+                      <span className="text-[#34D399]">APPROVED</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#7B8494]">execution_mode</span>
+                      <span className="text-[#FBBF24]">SIMULATED · IDEMPOTENT</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#7B8494]">audit_record</span>
+                      <span className="text-[#E2E8F0]">PostgreSQL · UNIQUE constraint</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {system.id === 'aigateway' && (
                 <div className="mt-5 rounded-xl border border-white/10 bg-[#121722] p-4">
