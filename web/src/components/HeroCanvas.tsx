@@ -1,265 +1,226 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
-interface NodeSeed {
-  base: THREE.Vector3
-  phase: number
-  speed: number
-  scale: number
-  color: THREE.Color
+type OrbitNode = {
+  id: string
+  color: string
+  size?: number
 }
 
+const DEFAULT_ORBIT_NODES: OrbitNode[] = [
+  { id: 'changeguard', color: '#b15f2c' },
+  { id: 'opsbridge', color: '#d97706' },
+  { id: 'aigateway', color: '#14b8a6' },
+  { id: 'evals', color: '#ca8a04' },
+]
+
 /**
- * Procedural 3D AI system topology rendered with Three.js InstancedMesh + LineSegments.
- * Lazy-loaded in Hero, pauses when offscreen or under prefers-reduced-motion, and degrades
- * cleanly if WebGL is unavailable.
+ * Rotating wireframe icosahedron core, faceted inner core, orbiting nodes on a
+ * horizontal ring, and drifting particle starfield — adapted from the Control
+ * Plane login scene. Honors `prefers-reduced-motion` and cleans up all WebGL
+ * resources on unmount.
  */
 export default function HeroCanvas() {
-  const containerRef = useRef<HTMLDivElement>(null)
+  const mountRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const mount = mountRef.current
+    if (!mount) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    let renderer: THREE.WebGLRenderer | null = null
+    const scene = new THREE.Scene()
+    scene.fog = new THREE.FogExp2(0x0a0a0a, 0.025)
+
+    const width = mount.clientWidth || window.innerWidth
+    const height = Math.max(mount.clientHeight || window.innerHeight, 1)
+
+    const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100)
+    camera.position.set(0, 0.5, 10)
+
+    let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: 'low-power',
       })
     } catch {
       return
     }
 
-    const width = container.clientWidth || window.innerWidth
-    const height = container.clientHeight || window.innerHeight
-
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setSize(width, height)
-    renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.05
-    renderer.domElement.style.display = 'block'
+    renderer.domElement.style.position = 'absolute'
+    renderer.domElement.style.inset = '0'
     renderer.domElement.style.width = '100%'
     renderer.domElement.style.height = '100%'
-    container.appendChild(renderer.domElement)
-
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100)
-    camera.position.set(0, 0.4, 10.5)
-
-    // Subtle studio lighting
-    const ambient = new THREE.AmbientLight(0xdbe4f0, 0.7)
-    scene.add(ambient)
-
-    const keyLight = new THREE.DirectionalLight(0x34d399, 1.4)
-    keyLight.position.set(5, 6, 6)
-    scene.add(keyLight)
-
-    const rimLight = new THREE.DirectionalLight(0x7c5cfc, 0.9)
-    rimLight.position.set(-6, -3, 4)
-    scene.add(rimLight)
+    renderer.domElement.style.pointerEvents = 'none'
+    mount.appendChild(renderer.domElement)
 
     const group = new THREE.Group()
-    group.position.set(1.6, 0, 0)
+    group.position.set(width >= 1024 ? 1.15 : 0, 0.05, 0)
     scene.add(group)
 
-    // Deterministic pseudo-random generator for reproducible topology
-    let seed = 42
-    const rand = () => {
-      seed = (seed * 1664525 + 1013904223) % 4294967296
-      return seed / 4294967296
+    // --- drifting particle starfield ---
+    const count = 700
+    const positions = new Float32Array(count * 3)
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 44
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 26
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 32 - 4
     }
-
-    const palette = [
-      new THREE.Color('#34D399'), // Emerald
-      new THREE.Color('#22D3EE'), // Cyan
-      new THREE.Color('#7C5CFC'), // Violet
-      new THREE.Color('#94A3B8'), // Slate
-    ]
-
-    const NODE_COUNT = 40
-    const nodes: NodeSeed[] = []
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const theta = (i / NODE_COUNT) * Math.PI * 2 + rand() * 0.45
-      const phi = Math.acos(2 * rand() - 1)
-      const radius = 2.1 + rand() * 2.3
-      const base = new THREE.Vector3(
-        radius * Math.sin(phi) * Math.cos(theta),
-        (radius * 0.72) * Math.cos(phi),
-        radius * Math.sin(phi) * Math.sin(theta)
-      )
-      nodes.push({
-        base,
-        phase: rand() * Math.PI * 2,
-        speed: 0.35 + rand() * 0.45,
-        scale: 0.065 + rand() * 0.075,
-        color: palette[i % palette.length],
-      })
-    }
-
-    const nodeGeo = new THREE.IcosahedronGeometry(1, 1)
-    const nodeMat = new THREE.MeshStandardMaterial({
-      roughness: 0.32,
-      metalness: 0.45,
-    })
-    const instanced = new THREE.InstancedMesh(nodeGeo, nodeMat, NODE_COUNT)
-    const dummy = new THREE.Object3D()
-
-    nodes.forEach((n, i) => {
-      dummy.position.copy(n.base)
-      dummy.scale.setScalar(n.scale)
-      dummy.updateMatrix()
-      instanced.setMatrixAt(i, dummy.matrix)
-      instanced.setColorAt(i, n.color)
-    })
-    instanced.instanceMatrix.needsUpdate = true
-    if (instanced.instanceColor) instanced.instanceColor.needsUpdate = true
-    group.add(instanced)
-
-    // Wireframe orbital rings
-    const ringGeo = new THREE.TorusGeometry(3.2, 0.008, 8, 96)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x34d399,
+    const pGeo = new THREE.BufferGeometry()
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const pMat = new THREE.PointsMaterial({
+      color: 0xe8a35e,
+      size: 0.045,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.85,
+      depthWrite: false,
     })
-    const ring1 = new THREE.Mesh(ringGeo, ringMat)
-    ring1.rotation.set(Math.PI * 0.38, Math.PI * 0.12, 0)
-    group.add(ring1)
+    const points = new THREE.Points(pGeo, pMat)
+    group.add(points)
 
-    const ring2Geo = new THREE.TorusGeometry(4.0, 0.007, 8, 96)
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+    // --- rotating wireframe core ---
+    const coreGeo = new THREE.IcosahedronGeometry(1.55, 1)
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: 0xcf8047,
+      wireframe: true,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.52,
     })
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat)
-    ring2.rotation.set(-Math.PI * 0.25, Math.PI * 0.3, 0)
-    group.add(ring2)
+    const core = new THREE.Mesh(coreGeo, coreMat)
+    group.add(core)
 
-    // Edge connections between nearby nodes
-    const edgePositions: number[] = []
-    const MAX_DIST = 2.35
-    for (let i = 0; i < NODE_COUNT; i++) {
-      for (let j = i + 1; j < NODE_COUNT; j++) {
-        if (nodes[i].base.distanceTo(nodes[j].base) < MAX_DIST) {
-          edgePositions.push(
-            nodes[i].base.x, nodes[i].base.y, nodes[i].base.z,
-            nodes[j].base.x, nodes[j].base.y, nodes[j].base.z
-          )
-        }
-      }
-    }
-    const lineGeo = new THREE.BufferGeometry()
-    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePositions, 3))
+    // --- inner faceted core ---
+    const innerGeo = new THREE.IcosahedronGeometry(0.55, 0)
+    const innerMat = new THREE.MeshBasicMaterial({
+      color: 0xf5efe7,
+      transparent: true,
+      opacity: 0.78,
+    })
+    const inner = new THREE.Mesh(innerGeo, innerMat)
+    group.add(inner)
+
+    // --- orbiting nodes & ring ---
+    const nodeGroup = new THREE.Group()
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x64748b,
+      color: 0xb15f2c,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.42,
     })
-    const lines = new THREE.LineSegments(lineGeo, lineMat)
-    group.add(lines)
+    const ringRadius = 3.7
+    const ringY = -0.25
+    const nodeCount = Math.max(DEFAULT_ORBIT_NODES.length, 1)
 
-    // Pointer inertia
-    let targetX = 0
-    let targetY = 0
-    const onPointerMove = (e: PointerEvent) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 0.45
-      targetY = (e.clientY / window.innerHeight - 0.5) * 0.3
-    }
-    if (!reduced) {
-      window.addEventListener('pointermove', onPointerMove, { passive: true })
-    }
+    DEFAULT_ORBIT_NODES.forEach((node, i) => {
+      const angle = (i / nodeCount) * Math.PI * 2 - Math.PI / 2
+      const x = Math.cos(angle) * ringRadius
+      const z = Math.sin(angle) * ringRadius
 
-    // Pause rendering when offscreen
-    let isVisible = true
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting
-      },
-      { threshold: 0.05 }
-    )
-    observer.observe(container)
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(node.size ?? 0.22, 16, 16),
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(node.color),
+          transparent: true,
+          opacity: 0.95,
+        })
+      )
+      sphere.position.set(x, ringY, z)
+      sphere.userData = { id: node.id, phase: i * 1.7, baseScale: node.size ?? 0.22 }
+      nodeGroup.add(sphere)
 
-    const onResize = () => {
-      if (!container || !renderer) return
-      const w = container.clientWidth || window.innerWidth
-      const h = container.clientHeight || window.innerHeight
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
-      renderer.setSize(w, h)
-      group.position.x = w < 1024 ? 0 : 1.6
-    }
-    onResize()
-    const ro = new ResizeObserver(onResize)
-    ro.observe(container)
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, ringY, 0),
+        sphere.position.clone(),
+      ])
+      nodeGroup.add(new THREE.Line(lineGeo, lineMat))
+    })
 
-    let raf = 0
+    const ringGeo = new THREE.TorusGeometry(ringRadius, 0.008, 8, 90)
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xd9a05b,
+      transparent: true,
+      opacity: 0.55,
+    })
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat)
+    ringMesh.rotation.x = Math.PI / 2
+    ringMesh.position.y = ringY
+    nodeGroup.add(ringMesh)
+
+    group.add(nodeGroup)
+
     const clock = new THREE.Clock()
+    let rafId = 0
 
-    const renderFrame = () => {
-      if (!renderer) return
+    function animate() {
+      rafId = requestAnimationFrame(animate)
       const t = clock.getElapsedTime()
 
-      if (!reduced && isVisible) {
-        group.rotation.y += (targetX * 0.55 + t * 0.045 - group.rotation.y) * 0.04
-        group.rotation.x += (-targetY * 0.4 - group.rotation.x) * 0.04
-        ring1.rotation.z = t * 0.06
-        ring2.rotation.z = -t * 0.045
+      core.rotation.y = t * 0.12
+      core.rotation.x = t * 0.055
+      inner.rotation.y = -t * 0.32
+      inner.position.y = Math.sin(t * 0.8) * 0.12
+      points.rotation.y = t * 0.02
 
-        for (let i = 0; i < NODE_COUNT; i++) {
-          const n = nodes[i]
-          const offset = Math.sin(t * n.speed + n.phase) * 0.08
-          dummy.position.set(n.base.x, n.base.y + offset, n.base.z)
-          dummy.scale.setScalar(n.scale)
-          dummy.updateMatrix()
-          instanced.setMatrixAt(i, dummy.matrix)
-        }
-        instanced.instanceMatrix.needsUpdate = true
-      }
+      nodeGroup.children.forEach((child) => {
+        const mesh = child as THREE.Mesh
+        const phase = mesh.userData?.phase
+        if (phase === undefined) return
+        mesh.position.y = ringY + Math.sin(t * 0.9 + phase) * 0.18
+        const scale = 0.9 + 0.16 * Math.sin(t * 1.4 + phase)
+        mesh.scale.setScalar(scale)
+      })
+      nodeGroup.rotation.y = t * 0.05
 
-      if (isVisible) {
-        renderer.render(scene, camera)
-      }
-      if (!reduced) {
-        raf = requestAnimationFrame(renderFrame)
-      }
+      renderer.render(scene, camera)
     }
 
-    // Initial render + loop if motion allowed
-    renderer.render(scene, camera)
-    if (!reduced) {
-      raf = requestAnimationFrame(renderFrame)
+    function onResize() {
+      if (!mount) return
+      const w = mount.clientWidth || window.innerWidth
+      const h = Math.max(mount.clientHeight || window.innerHeight, 1)
+      camera.aspect = w / h
+      camera.updateProjectionMatrix()
+      group.position.x = w >= 1024 ? 1.15 : 0
+      renderer.setSize(w, h)
+    }
+
+    const ro = new ResizeObserver(onResize)
+    ro.observe(mount)
+
+    if (reduceMotion) {
+      renderer.render(scene, camera)
+    } else {
+      animate()
     }
 
     return () => {
-      if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('pointermove', onPointerMove)
-      observer.disconnect()
       ro.disconnect()
-      nodeGeo.dispose()
-      nodeMat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
-      lineGeo.dispose()
-      lineMat.dispose()
-      if (renderer) {
-        renderer.dispose()
-        if (renderer.domElement.parentNode === container) {
-          container.removeChild(renderer.domElement)
+      cancelAnimationFrame(rafId)
+      renderer.dispose()
+      scene.traverse((obj) => {
+        const mesh = obj as THREE.Mesh
+        if (mesh.geometry) mesh.geometry.dispose()
+        const mat = mesh.material as THREE.Material | THREE.Material[] | undefined
+        if (Array.isArray(mat)) {
+          mat.forEach((m) => m.dispose())
+        } else {
+          mat?.dispose()
         }
+      })
+      if (renderer.domElement.parentNode === mount) {
+        mount.removeChild(renderer.domElement)
       }
     }
   }, [])
 
   return (
     <div
-      ref={containerRef}
+      ref={mountRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-75"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     />
   )
 }

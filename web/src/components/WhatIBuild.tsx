@@ -20,10 +20,10 @@ const focusAreas = [
 
 export default function WhatIBuild() {
   return (
-    <section id="build" className="py-16 md:py-24 bg-[var(--bg)] border-t border-[var(--border-soft)]">
+    <section id="build" className="py-16 md:py-24 bg-[color-mix(in_oklch,var(--bg)_62%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-10 lg:gap-16 items-start">
         <ScrollReveal>
-          <p className="text-[13px] font-medium text-[#34D399]">Core Focus</p>
+          <p className="text-[13px] font-medium text-[#e8a35e]">Core Focus</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] leading-tight mt-2 text-[var(--fg)]">
             Areas of Engineering
           </h2>
@@ -36,7 +36,7 @@ export default function WhatIBuild() {
           {focusAreas.map((item, i) => (
             <ScrollReveal key={item.title} delay={i * 0.05} y={10}>
               <div className="py-6 grid grid-cols-1 sm:grid-cols-[64px_220px_1fr] gap-3 sm:gap-6 items-baseline">
-                <span className="font-mono text-[12px] text-[#34D399] tabular-nums">{item.index}</span>
+                <span className="font-mono text-[12px] text-[#e8a35e] tabular-nums">{item.index}</span>
                 <h3 className="text-[16px] font-medium text-[var(--fg)]">{item.title}</h3>
                 <p className="text-[14px] text-[var(--fg-secondary)] leading-relaxed max-w-[60ch]">
                   {item.description}

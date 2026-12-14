@@ -16,10 +16,10 @@ function TechBadge({ icon: Icon, label, color }: { icon: AnyIcon; label: string;
 
 export default function StackSection() {
   return (
-    <section id="stack" className="py-20 md:py-24 bg-[var(--bg-3)] border-t border-[var(--border-soft)]">
+    <section id="stack" className="py-20 md:py-24 bg-[color-mix(in_oklch,var(--bg-3)_65%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="mb-10 md:mb-12">
-          <p className="text-[13px] font-medium text-[#34D399]">Stack</p>
+          <p className="text-[13px] font-medium text-[#e8a35e]">Stack</p>
           <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.04] mt-2 text-[var(--fg-soft)]">
             Technical skills
           </h2>
@@ -34,7 +34,7 @@ export default function StackSection() {
               }`}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className={`text-[13px] font-medium ${cat.accent ? 'text-[#34D399]' : 'text-[var(--fg-muted-3)]'}`}>
+                <h3 className={`text-[13px] font-medium ${cat.accent ? 'text-[#e8a35e]' : 'text-[var(--fg-muted-3)]'}`}>
                   {cat.category}
                 </h3>
                 <span className="text-[12px] font-mono text-[var(--fg-muted)] tabular-nums">{cat.items.length}</span>
@@ -50,7 +50,7 @@ export default function StackSection() {
         </div>
 
         <div className="mt-8 rounded-xl border border-[var(--border-hi)] bg-[var(--surface)]/60 px-6 md:px-8 py-6">
-          <h3 className="text-[13px] font-medium text-[#34D399]">
+          <h3 className="text-[13px] font-medium text-[#e8a35e]">
             AI-assisted development tools
           </h3>
           <div className="flex flex-wrap gap-2 mt-4">

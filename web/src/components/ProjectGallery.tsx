@@ -4,9 +4,9 @@ import { GitHubIcon } from './BrandIcons'
 
 export default function ProjectGallery() {
   return (
-    <section id="projects" className="py-20 md:py-24 bg-[var(--bg-2)] border-t border-[var(--border-soft)]">
+    <section id="projects" className="py-20 md:py-24 bg-[color-mix(in_oklch,var(--bg-2)_65%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 mb-10 md:mb-12">
-        <p className="text-[13px] font-medium text-[#34D399]">Supporting projects</p>
+        <p className="text-[13px] font-medium text-[#e8a35e]">Supporting projects</p>
         <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.04] mt-2 text-[var(--fg-soft)]">
           Additional AI Applications
         </h2>
@@ -55,7 +55,7 @@ export default function ProjectGallery() {
             href={`${personal.github}?tab=repositories`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-mono text-[var(--fg)] hover:text-[#34D399] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-mono text-[var(--fg)] hover:text-[#e8a35e] transition-colors shrink-0"
           >
             <GitHubIcon size={14} />
             View all repositories

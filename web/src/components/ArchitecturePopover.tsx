@@ -8,7 +8,7 @@ interface Props {
 }
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  operational: { label: 'Operational', color: '#34D399' },
+  operational: { label: 'Operational', color: '#e8a35e' },
   building: { label: 'Building', color: '#FBBF24' },
   testing: { label: 'Testing', color: '#FBBF24' },
 }

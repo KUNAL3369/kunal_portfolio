@@ -10,11 +10,11 @@ const labels = [
 
 export default function ResearchSection() {
   return (
-    <section id="research" className="py-20 md:py-24 bg-[var(--bg-research)] border-t border-[var(--border-soft)]">
+    <section id="research" className="py-20 md:py-24 bg-[color-mix(in_oklch,var(--bg-research)_65%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="mb-10 md:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
-            <p className="text-[13px] font-medium text-[#A78BFA]">Applied AI research</p>
+            <p className="text-[13px] font-medium text-[#e8a35e]">Applied AI research</p>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.04] mt-2 text-[var(--fg)]">
               Research &amp; Publications
             </h2>
@@ -29,7 +29,7 @@ export default function ResearchSection() {
             <ScrollReveal key={pub.id} delay={i * 0.06}>
               <article className="h-full flex flex-col bg-[var(--surface)] rounded-xl p-6 md:p-7 border border-[var(--border-hi)]">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#A78BFA]/12 text-[#A78BFA]">
+                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#e8a35e]/12 text-[#e8a35e]">
                     {pub.type}
                   </span>
                   <span className="text-[12px] font-mono text-[var(--fg-muted-3)]">{pub.year}</span>
@@ -54,7 +54,7 @@ export default function ResearchSection() {
                 <div className="mt-6 space-y-5 flex-1">
                   {labels.map(({ key, label }) => (
                     <div key={key}>
-                      <h4 className="text-[11px] font-mono text-[#A78BFA] uppercase tracking-wider mb-1">{label}</h4>
+                      <h4 className="text-[11px] font-mono text-[#e8a35e] uppercase tracking-wider mb-1">{label}</h4>
                       <p className="text-[14px] md:text-[15px] leading-relaxed text-[var(--fg-secondary)]">{pub[key]}</p>
                     </div>
                   ))}
@@ -65,7 +65,7 @@ export default function ResearchSection() {
                     href={pub.paperUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium text-[#F5F7FA] bg-[#7C5CFC] hover:bg-[#8D73FF] hover:shadow-[0_0_16px_rgba(124,92,252,0.45)] hover:-translate-y-0.5 transition-all duration-300"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold text-[#0a0a0a] bg-[#e8a35e] hover:bg-[#f0b375] hover:shadow-[0_0_16px_rgba(232,163,94,0.45)] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <FileText size={13} />
                     Read Paper
@@ -74,7 +74,7 @@ export default function ResearchSection() {
                     href={pub.doi}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[11px] font-mono text-[var(--fg-muted-3)] hover:text-[#A78BFA] transition-colors"
+                    className="flex items-center gap-1 text-[11px] font-mono text-[var(--fg-muted-3)] hover:text-[#e8a35e] transition-colors"
                   >
                     DOI / Publication
                     <ArrowUpRight size={12} />

@@ -8,13 +8,13 @@ import ArchitectureDeepDive from './ArchitectureDeepDive'
 import { navigate } from '../lib/router'
 
 const statusColors: Record<string, string> = {
-  shipped: '#34D399',
+  shipped: '#e8a35e',
   testing: '#FBBF24',
   building: '#FBBF24',
 }
 
 const sceneStyles: Record<string, { bg: string; fg: string; secondary: string; muted: string; accent: string; visual: string; caption: string }> = {
-  changeguard: { bg: 'oklch(0.145 0.012 252)', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#34D399', visual: 'dark', caption: 'Deterministic Evaluation Pipeline' },
+  changeguard: { bg: 'oklch(0.145 0.012 252)', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#e8a35e', visual: 'dark', caption: 'Deterministic Evaluation Pipeline' },
   opsbridge: { bg: 'oklch(0.16 0.015 262)', fg: '#F4F7FB', secondary: '#B8C0CE', muted: '#7B8494', accent: '#FBBF24', visual: 'dark', caption: 'Retrieval & Approval Workflow' },
   aigateway: { bg: 'oklch(0.135 0.013 245)', fg: '#F4F7FB', secondary: '#B0BAC9', muted: '#768396', accent: '#22D3EE', visual: 'dark', caption: 'TypeScript Gateway & SDK Flow' },
 }
@@ -27,7 +27,7 @@ function SystemScene({ system, index, total, storeRef }: {
 }) {
   const reduced = useReducedMotion() ?? false
   const style = sceneStyles[system.id] || sceneStyles.changeguard
-  const stColor = style.accent || statusColors[system.statusVariant] || '#34D399'
+  const stColor = style.accent || statusColors[system.statusVariant] || '#e8a35e'
   const isLight = style.visual === 'light'
 
   const renderVisual = () => {
@@ -128,12 +128,12 @@ function SystemScene({ system, index, total, storeRef }: {
                 <div className="mt-5 rounded-xl border border-white/10 bg-[#121722] p-4">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#768396] mb-2.5">
                     <span>Field-Level Comparison (Synthetic Invoice Fixture)</span>
-                    <span className="text-[#34D399]">25 FIXTURES</span>
+                    <span className="text-[#e8a35e]">25 FIXTURES</span>
                   </div>
                   <div className="space-y-1.5 font-mono text-[11px]">
                     {[
-                      { field: 'invoice_number', baseline: 'INV-2048', candidate: 'INV-2048', status: 'MATCH', color: '#34D399' },
-                      { field: 'vendor_tax_id', baseline: '27AABCU9603R1ZM', candidate: '27AABCU9603R1ZM', status: 'MATCH', color: '#34D399' },
+                      { field: 'invoice_number', baseline: 'INV-2048', candidate: 'INV-2048', status: 'MATCH', color: '#e8a35e' },
+                      { field: 'vendor_tax_id', baseline: '27AABCU9603R1ZM', candidate: '27AABCU9603R1ZM', status: 'MATCH', color: '#e8a35e' },
                       { field: 'total_amount', baseline: '14250.00', candidate: '1425.00', status: 'REGRESSION', color: '#FBBF24' },
                     ].map(row => (
                       <div
@@ -168,7 +168,7 @@ function SystemScene({ system, index, total, storeRef }: {
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[#7B8494]">human_approval</span>
-                      <span className="text-[#34D399]">APPROVED</span>
+                      <span className="text-[#e8a35e]">APPROVED</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[#7B8494]">execution_mode</span>
@@ -203,7 +203,7 @@ function SystemScene({ system, index, total, storeRef }: {
                     href={system.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.35)]"
+                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e8a35e] hover:text-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.35)]"
                     style={{
                       color: style.fg,
                       background: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)',
@@ -228,7 +228,7 @@ function SystemScene({ system, index, total, storeRef }: {
                 {system.links.caseStudy && (
                   <button
                     onClick={() => navigate(system.links.caseStudy)}
-                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.35)]"
+                    className="flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e8a35e] hover:text-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.35)]"
                     style={{
                       color: style.fg,
                       background: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)',
@@ -309,8 +309,8 @@ export default function SystemShowcase() {
               aria-pressed={activeIndex === i}
               className={`flex items-center gap-2 rounded-full px-3.5 sm:px-4 py-1 text-[13px] font-mono transition-all duration-300 ${
                 activeIndex === i
-                  ? 'bg-[#34D399] text-[#090B10] shadow-[0_0_16px_rgba(52,211,153,0.45)]'
-                  : 'text-[var(--fg-secondary-2)] hover:text-[#34D399] hover:bg-[var(--control)]'
+                  ? 'bg-[#e8a35e] text-[#090B10] shadow-[0_0_16px_rgba(232,163,94,0.45)]'
+                  : 'text-[var(--fg-secondary-2)] hover:text-[#e8a35e] hover:bg-[var(--control)]'
               }`}
             >
               <span className="text-xs opacity-70 tabular-nums">{String(i + 1).padStart(2, '0')}</span>

@@ -44,7 +44,7 @@ export default function CaseStudyPage({ id }: { id: string }) {
   )
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-28 pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-[color-mix(in_oklch,var(--bg)_62%,transparent)] pt-28 pb-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-grid pointer-events-none opacity-30" />
       <div className="absolute inset-0 bg-radial-accent pointer-events-none" />
 
@@ -147,7 +147,7 @@ export default function CaseStudyPage({ id }: { id: string }) {
           {prevSystem ? (
             <button
               onClick={() => navigate(`/case-study/${prevSystem.id}`)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-left"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#e8a35e] hover:text-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-left"
             >
               <ArrowLeft size={14} />
               <span>Previous: {prevSystem.title}</span>
@@ -158,7 +158,7 @@ export default function CaseStudyPage({ id }: { id: string }) {
           {nextSystem && (
             <button
               onClick={() => navigate(`/case-study/${nextSystem.id}`)}
-              className="flex items-center justify-end gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-right"
+              className="flex items-center justify-end gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-[var(--fg-secondary)] hover:border-[#e8a35e] hover:text-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.3)] hover:-translate-y-0.5 transition-all duration-300 text-right"
             >
               <span>Next: {nextSystem.title}</span>
               <ArrowRight size={14} />

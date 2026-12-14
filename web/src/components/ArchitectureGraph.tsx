@@ -15,7 +15,7 @@ interface Props {
 const typeColors: Record<string, { fill: string; stroke: string; text: string }> = {
   system: { fill: 'rgba(34,211,238,0.08)', stroke: '#22D3EE', text: '#22D3EE' },
   orchestration: { fill: 'rgba(124,92,252,0.08)', stroke: '#7C5CFC', text: '#7C5CFC' },
-  ai: { fill: 'rgba(52,211,153,0.08)', stroke: '#34D399', text: '#34D399' },
+  ai: { fill: 'rgba(232,163,94,0.08)', stroke: '#e8a35e', text: '#e8a35e' },
   tool: { fill: 'rgba(251,191,36,0.08)', stroke: '#FBBF24', text: '#FBBF24' },
   data: { fill: 'rgba(255,255,255,0.04)', stroke: '#718096', text: '#A8B3C3' },
   human: { fill: 'rgba(34,211,238,0.04)', stroke: '#22D3EE', text: '#22D3EE' },
@@ -23,7 +23,7 @@ const typeColors: Record<string, { fill: string; stroke: string; text: string }>
 }
 
 const statusDot: Record<string, string> = {
-  operational: '#34D399',
+  operational: '#e8a35e',
   building: '#FBBF24',
   testing: '#FBBF24',
 }

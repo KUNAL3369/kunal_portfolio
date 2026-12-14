@@ -1,11 +1,10 @@
-import { useRef, useState, useEffect, lazy, Suspense } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { personal } from '../data/content'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import { ArrowRight, Download, Eye, Cpu, Terminal, Copy, Check } from 'lucide-react'
 import Modal from './Modal'
 
-const HeroCanvas = lazy(() => import('./HeroCanvas'))
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 
 export default function Hero() {
@@ -63,18 +62,14 @@ export default function Hero() {
   }
 
   return (
-    <section id="hero" ref={sectionRef} className="min-h-screen pt-20 md:pt-10 pb-14 flex items-center relative overflow-hidden bg-[var(--bg)]">
-      {/* Lazy-loaded Three.js 3D AI Topology Scene */}
-      <Suspense fallback={null}>
-        <HeroCanvas />
-      </Suspense>
-      {/* Subtle readability scrim behind left editorial text */}
+    <section id="hero" ref={sectionRef} className="min-h-screen pt-20 md:pt-10 pb-14 flex items-center relative overflow-hidden bg-transparent">
+      {/* Subtle readability scrim behind left editorial text + warm amber accent glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'radial-gradient(ellipse 65% 80% at 24% 50%, color-mix(in oklch, var(--bg) 88%, transparent) 0%, transparent 100%)',
+            'radial-gradient(560px 320px at 82% -8%, rgba(207, 128, 71, 0.20), transparent 62%), radial-gradient(ellipse 40% 62% at 18% 50%, color-mix(in oklch, var(--bg) 64%, transparent) 0%, transparent 100%)',
         }}
       />
 
@@ -90,9 +85,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05, ease: EXPO_OUT }}
-              className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.18em] uppercase text-[#34D399] mb-5"
+              className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.18em] uppercase text-[#e8a35e] mb-5"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e8a35e]" />
               <span>Applied AI Engineer · New Delhi, India</span>
             </motion.div>
 
@@ -109,7 +104,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.16, ease: EXPO_OUT }}
-              className="text-[17px] md:text-[18px] font-medium text-[#34D399] leading-relaxed mb-4"
+              className="text-[17px] md:text-[18px] font-medium text-[#e8a35e] leading-relaxed mb-4"
             >
               {personal.headline}
             </motion.p>
@@ -141,14 +136,14 @@ export default function Hero() {
             >
               <button
                 onClick={scrollToSystems}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#34D399] hover:bg-[#4ADE80] text-[#090B10] text-[14px] font-semibold rounded-lg shadow-[0_0_12px_rgba(52,211,153,0.22)] hover:shadow-[0_0_24px_rgba(52,211,153,0.55)] hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#e8a35e] hover:bg-[#f0b375] text-[#090B10] text-[14px] font-semibold rounded-lg shadow-[0_0_12px_rgba(232,163,94,0.22)] hover:shadow-[0_0_24px_rgba(232,163,94,0.55)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>View Projects</span>
                 <ArrowRight size={16} strokeWidth={1.5} />
               </button>
               <button
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--border-hi)] bg-transparent text-[var(--fg)] text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:text-[#34D399] hover:shadow-[0_0_18px_rgba(52,211,153,0.35)]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--border-hi)] bg-transparent text-[var(--fg)] text-[14px] font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e8a35e] hover:text-[#e8a35e] hover:shadow-[0_0_18px_rgba(232,163,94,0.35)]"
               >
                 <Eye size={16} strokeWidth={1.5} />
                 <span>Preview Résumé</span>
@@ -204,10 +199,10 @@ export default function Hero() {
               </a>
               <button
                 onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--fg-muted-3)] hover:text-[#34D399] hover:border-[#34D399] hover:shadow-[0_0_14px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--fg-muted-3)] hover:text-[#e8a35e] hover:border-[#e8a35e] hover:shadow-[0_0_14px_rgba(232,163,94,0.3)] hover:-translate-y-0.5 transition-all duration-300"
                 aria-label="Copy email address"
               >
-                {copied ? <Check size={12} className="text-[#34D399]" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-[#e8a35e]" /> : <Copy size={12} />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </motion.div>
@@ -223,8 +218,8 @@ export default function Hero() {
           >
             <div className="relative w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[380px] lg:h-[380px] flex items-center justify-center">
               {/* Three Orbit Rings: clockwise -> anticlockwise -> clockwise */}
-              <div className="absolute w-[264px] h-[264px] sm:w-[320px] sm:h-[320px] lg:w-[340px] lg:h-[340px] rounded-full border border-[rgba(52,211,153,0.16)] pointer-events-none animate-[spin-cw_18s_linear_infinite]">
-                <div className="absolute -top-[2.5px] left-1/2 -translate-x-1/2 w-[5px] h-[5px] bg-[#34D399] rounded-full" />
+              <div className="absolute w-[264px] h-[264px] sm:w-[320px] sm:h-[320px] lg:w-[340px] lg:h-[340px] rounded-full border border-[rgba(232,163,94,0.16)] pointer-events-none animate-[spin-cw_18s_linear_infinite]">
+                <div className="absolute -top-[2.5px] left-1/2 -translate-x-1/2 w-[5px] h-[5px] bg-[#e8a35e] rounded-full" />
               </div>
               <div className="absolute w-[240px] h-[240px] sm:w-[290px] sm:h-[290px] lg:w-[310px] lg:h-[310px] rounded-full border border-[rgba(34,211,238,0.16)] pointer-events-none animate-[spin-ccw_24s_linear_infinite]">
                 <div className="absolute -top-[2.5px] left-1/2 -translate-x-1/2 w-[5px] h-[5px] bg-[#22D3EE] rounded-full" />
@@ -234,7 +229,7 @@ export default function Hero() {
               </div>
 
               {/* Avatar Image Wrap */}
-              <div className="relative w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] lg:w-[260px] lg:h-[260px] rounded-full overflow-hidden border border-[var(--border-strong)] shadow-[0_0_24px_rgba(52,211,153,0.12)] z-10">
+              <div className="relative w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] lg:w-[260px] lg:h-[260px] rounded-full overflow-hidden border border-[var(--border-strong)] shadow-[0_0_24px_rgba(232,163,94,0.12)] z-10">
                 <img
                   src={personal.photo}
                   alt="Kunal Prabhakar"
@@ -244,8 +239,8 @@ export default function Hero() {
               </div>
 
               {/* Floating Badges */}
-              <div className="absolute top-2 right-0 sm:-right-4 bg-[var(--surface-3)] border border-[var(--border)] rounded-full px-3 py-1.5 text-[11px] font-medium text-[var(--fg-secondary)] flex items-center gap-1.5 whitespace-nowrap z-20 transition-all duration-300 cursor-default hover:-translate-y-0.5 hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.35)] hover:text-[#34D399]">
-                <Cpu size={11} className="text-[#34D399]" />
+              <div className="absolute top-2 right-0 sm:-right-4 bg-[var(--surface-3)] border border-[var(--border)] rounded-full px-3 py-1.5 text-[11px] font-medium text-[var(--fg-secondary)] flex items-center gap-1.5 whitespace-nowrap z-20 transition-all duration-300 cursor-default hover:-translate-y-0.5 hover:border-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.35)] hover:text-[#e8a35e]">
+                <Cpu size={11} className="text-[#e8a35e]" />
                 <span>AI Systems</span>
               </div>
 
@@ -256,7 +251,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-5 font-mono text-xs tracking-widest text-[var(--fg-muted-3)]">
-              · <span className="text-[#34D399]">OPEN TO ROLES</span> ·
+              · <span className="text-[#e8a35e]">OPEN TO ROLES</span> ·
             </p>
           </motion.div>
         </div>
@@ -276,14 +271,14 @@ export default function Hero() {
               href={personal.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg border border-[var(--border-hi)] text-sm font-medium text-[var(--fg)] hover:border-[#34D399] hover:text-[#34D399] transition-colors"
+              className="px-4 py-2 rounded-lg border border-[var(--border-hi)] text-sm font-medium text-[var(--fg)] hover:border-[#e8a35e] hover:text-[#e8a35e] transition-colors"
             >
               Open in new tab
             </a>
             <a
               href={personal.resume}
               download="Kunal_Prabhakar_Applied_AI_Engineer_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#34D399] text-[#090B10] text-sm font-semibold hover:bg-[#4ADE80] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#e8a35e] text-[#090B10] text-sm font-semibold hover:bg-[#f0b375] transition-colors"
             >
               <Download size={15} strokeWidth={1.5} />
               <span>Download PDF</span>

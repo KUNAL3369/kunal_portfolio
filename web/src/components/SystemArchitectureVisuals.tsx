@@ -4,7 +4,7 @@ const C = {
   violet: '#7C5CFC',
   cyan: '#22D3EE',
   amber: '#FBBF24',
-  green: '#34D399',
+  green: '#e8a35e',
   fg: '#F4F7FB',
   secondary: '#A8B3C3',
   muted: '#6B7688',

@@ -3,7 +3,7 @@ import { GraduationCap } from 'lucide-react'
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 md:py-24 bg-[var(--bg-education)] border-t border-[var(--border-soft)] scroll-mt-16">
+    <section id="education" className="py-20 md:py-24 bg-[color-mix(in_oklch,var(--bg-education)_65%,transparent)] border-t border-[var(--border-soft)] scroll-mt-16">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="mb-10 md:mb-12">
           <p className="text-[13px] font-medium text-[#A78BFA]">Education</p>
@@ -29,7 +29,7 @@ export default function Education() {
               </div>
               {edu.detail && (
                 <div className="mt-5 pt-3 border-t border-[var(--border-soft)]">
-                  <span className="text-xs font-mono text-[#34D399] font-medium tabular-nums">{edu.detail}</span>
+                  <span className="text-xs font-mono text-[#e8a35e] font-medium tabular-nums">{edu.detail}</span>
                 </div>
               )}
             </div>

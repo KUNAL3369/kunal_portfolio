@@ -18,8 +18,8 @@ interface NodeData {
 }
 
 const mainNodes: NodeData[] = [
-  { id: 'node1', step: '01', label: 'UNDERSTAND REQUIREMENT', sub: 'Problem Discovery & Analysis', x: 400, y: 70, w: 340, h: 58, color: '#5EE6C4' },
-  { id: 'node2', step: '02', label: 'MAP MANUAL WORKFLOW', sub: 'Process & Bottleneck Mapping', x: 400, y: 190, w: 340, h: 58, color: '#5EE6C4' },
+  { id: 'node1', step: '01', label: 'UNDERSTAND REQUIREMENT', sub: 'Problem Discovery & Analysis', x: 400, y: 70, w: 340, h: 58, color: '#e8a35e' },
+  { id: 'node2', step: '02', label: 'MAP MANUAL WORKFLOW', sub: 'Process & Bottleneck Mapping', x: 400, y: 190, w: 340, h: 58, color: '#e8a35e' },
   { id: 'node3', step: '03', label: 'DESIGN AI SYSTEM', sub: 'Architecture & Tech Selection', x: 400, y: 310, w: 340, h: 58, color: '#7C5CFC' },
   { id: 'node4', step: '04', label: 'AI / AGENTS', sub: 'LLMs · RAG · Tool Calling', x: 400, y: 430, w: 320, h: 62, color: '#22D3EE', accent: true },
 ]
@@ -27,22 +27,22 @@ const mainNodes: NodeData[] = [
 const aiBranches: NodeData[] = [
   { id: 'branch-backend', step: '', label: 'BACKEND', sub: 'APIs & Services', x: 165, y: 550, w: 220, h: 54, color: '#7C5CFC' },
   { id: 'branch-frontend', step: '', label: 'FRONTEND', sub: 'Interactive UI', x: 400, y: 550, w: 220, h: 54, color: '#22D3EE' },
-  { id: 'branch-data', step: '', label: 'DATA', sub: 'Vectors & Pipelines', x: 635, y: 550, w: 220, h: 54, color: '#5EE6C4' },
+  { id: 'branch-data', step: '', label: 'DATA', sub: 'Vectors & Pipelines', x: 635, y: 550, w: 220, h: 54, color: '#e8a35e' },
 ]
 
 const midNodes: NodeData[] = [
-  { id: 'node5', step: '05', label: 'BUILD & INTEGRATE', sub: 'Full-Stack Implementation', x: 400, y: 690, w: 340, h: 58, color: '#5EE6C4' },
+  { id: 'node5', step: '05', label: 'BUILD & INTEGRATE', sub: 'Full-Stack Implementation', x: 400, y: 690, w: 340, h: 58, color: '#e8a35e' },
   { id: 'node6', step: '06', label: 'PRODUCTION', sub: 'Deployed & Monitored', x: 400, y: 810, w: 320, h: 60, color: '#22D3EE', accent: true },
 ]
 
 const prodBranches: NodeData[] = [
-  { id: 'prod-deploy', step: '', label: 'DEPLOY', sub: 'CI/CD & Cloud', x: 165, y: 930, w: 220, h: 52, color: '#5EE6C4' },
+  { id: 'prod-deploy', step: '', label: 'DEPLOY', sub: 'CI/CD & Cloud', x: 165, y: 930, w: 220, h: 52, color: '#e8a35e' },
   { id: 'prod-observe', step: '', label: 'OBSERVE', sub: 'Logs & Evals', x: 400, y: 930, w: 220, h: 52, color: '#7C5CFC' },
   { id: 'prod-iterate', step: '', label: 'ITERATE', sub: 'Tuning & Feedback', x: 635, y: 930, w: 220, h: 52, color: '#22D3EE' },
 ]
 
 const finalNode: NodeData = {
-  id: 'node7', step: '07', label: 'REDUCE MANUAL WORK', sub: 'Automated ROI & Efficiency', x: 400, y: 1070, w: 340, h: 60, color: '#5EE6C4', accent: true
+  id: 'node7', step: '07', label: 'REDUCE MANUAL WORK', sub: 'Automated ROI & Efficiency', x: 400, y: 1070, w: 340, h: 60, color: '#e8a35e', accent: true
 }
 
 export default function StatementSection() {
@@ -184,7 +184,7 @@ export default function StatementSection() {
     <section
       id="statement"
       ref={containerRef}
-      className="relative bg-[var(--bg-5)] text-[var(--fg-soft-2)] pt-10 md:pt-14 pb-10 md:pb-14 px-6 overflow-visible border-b border-[var(--statement-border)]"
+      className="relative bg-[color-mix(in_oklch,var(--bg-5)_62%,transparent)] text-[var(--fg-soft-2)] pt-10 md:pt-14 pb-10 md:pb-14 px-6 overflow-visible border-b border-[var(--statement-border)]"
     >
       {/* Background Grid & Ambient Glow */}
       <div className="absolute inset-0 bg-grid pointer-events-none opacity-20" />
@@ -192,7 +192,7 @@ export default function StatementSection() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 30%, rgba(94,230,196,0.05) 0%, transparent 60%)'
+            'radial-gradient(ellipse at 50% 30%, rgba(232,163,94,0.05) 0%, transparent 60%)'
         }}
       />
 
@@ -200,10 +200,10 @@ export default function StatementSection() {
         {/* Section Heading Header */}
         <div className="text-center mb-5 md:mb-6">
           <h2 className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight text-[var(--fg-soft-2)] flex flex-col items-center gap-1">
-            <span className="font-mono text-[#5EE6C4] tracking-[0.2em] uppercase">// MY WORKFLOW :</span>
+            <span className="font-mono text-[#e8a35e] tracking-[0.2em] uppercase">// MY WORKFLOW :</span>
             <span className="flex items-center gap-2">
               <span>FROM BUSINESS PROBLEM</span>
-              <span className="text-[#5EE6C4]">→</span>
+              <span className="text-[#e8a35e]">→</span>
               <span>PRODUCTION AI</span>
             </span>
           </h2>
@@ -220,7 +220,7 @@ export default function StatementSection() {
             >
               <defs>
                 <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#5EE6C4" stopOpacity="0.8" />
+                  <stop offset="0%" stopColor="#e8a35e" stopOpacity="0.8" />
                   <stop offset="100%" stopColor="#7C5CFC" stopOpacity="0.8" />
                 </linearGradient>
                 <marker
@@ -232,7 +232,7 @@ export default function StatementSection() {
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#5EE6C4" />
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e8a35e" />
                 </marker>
                 <marker
                   id="arrowViolet"
@@ -253,7 +253,7 @@ export default function StatementSection() {
                 y1={99}
                 x2={400}
                 y2={161}
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={2}
                 markerEnd="url(#arrow)"
                 style={{ opacity: showLine1 ? 1 : 0, transition: 'opacity 0.3s' }}
@@ -264,7 +264,7 @@ export default function StatementSection() {
                 y1={219}
                 x2={400}
                 y2={281}
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={2}
                 markerEnd="url(#arrow)"
                 style={{ opacity: showLine2 ? 1 : 0, transition: 'opacity 0.3s' }}
@@ -301,7 +301,7 @@ export default function StatementSection() {
               />
               <path
                 d="M 400 461 L 635 523"
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={1.2}
                 strokeDasharray="4 3"
                 style={{ opacity: showAIBranches ? 0.8 : 0, transition: 'opacity 0.3s' }}
@@ -327,7 +327,7 @@ export default function StatementSection() {
               />
               <path
                 d="M 635 577 L 400 661"
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={1.2}
                 strokeDasharray="4 3"
                 style={{ opacity: showAIBranches ? 0.8 : 0, transition: 'opacity 0.3s' }}
@@ -347,7 +347,7 @@ export default function StatementSection() {
               {/* Prod Branches — fan out from node6 */}
               <path
                 d="M 400 840 L 165 904"
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={1.2}
                 strokeDasharray="4 3"
                 style={{ opacity: showProdBranches ? 0.8 : 0, transition: 'opacity 0.3s' }}
@@ -373,7 +373,7 @@ export default function StatementSection() {
               {/* Prod Branches — fan in to node7 */}
               <path
                 d="M 165 956 L 400 1040"
-                stroke="#5EE6C4"
+                stroke="#e8a35e"
                 strokeWidth={1.2}
                 strokeDasharray="4 3"
                 style={{ opacity: showProdBranches ? 0.8 : 0, transition: 'opacity 0.3s' }}
@@ -420,12 +420,12 @@ export default function StatementSection() {
 
         {/* End-to-End Ownership Summary Footer with reduced margin */}
         <div className="mt-8 md:mt-10 text-center max-w-[800px] mx-auto pt-6 border-t border-[var(--border-soft)]">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(94,230,196,0.08)] border border-[rgba(94,230,196,0.25)] text-[#5EE6C4] font-mono text-[11px] uppercase tracking-widest mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5EE6C4] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(232,163,94,0.08)] border border-[rgba(232,163,94,0.25)] text-[#e8a35e] font-mono text-[11px] uppercase tracking-widest mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e8a35e] animate-pulse" />
             END-TO-END OWNERSHIP
           </div>
           <p className="font-mono text-xs md:text-sm text-[var(--fg-muted-3)] tracking-wide leading-relaxed">
-            Requirements <span className="text-[#5EE6C4]">→</span> Architecture <span className="text-[#5EE6C4]">→</span> AI <span className="text-[#5EE6C4]">→</span> Backend <span className="text-[#5EE6C4]">→</span> Frontend <span className="text-[#5EE6C4]">→</span> Deployment <span className="text-[#5EE6C4]">→</span> Iteration
+            Requirements <span className="text-[#e8a35e]">→</span> Architecture <span className="text-[#e8a35e]">→</span> AI <span className="text-[#e8a35e]">→</span> Backend <span className="text-[#e8a35e]">→</span> Frontend <span className="text-[#e8a35e]">→</span> Deployment <span className="text-[#e8a35e]">→</span> Iteration
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import Cursor from './components/Cursor'
 import LoadingScreen from './components/LoadingScreen'
 import ScrollProgress from './components/ScrollProgress'
@@ -19,6 +20,8 @@ import WritingPage from './components/WritingPage'
 import CaseStudyPage from './components/CaseStudyPage'
 import ResearchSection from './components/ResearchSection'
 import { useHashRoute } from './lib/router'
+
+const HeroCanvas = lazy(() => import('./components/HeroCanvas'))
 
 function Home() {
   return (
@@ -59,7 +62,15 @@ export default function App() {
       <Particles />
       <Cursor />
       <Navbar />
-      <div className="md:pl-[232px]">{renderRoute()}</div>
+      <Suspense fallback={null}>
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 md:left-[232px] z-0 pointer-events-none"
+        >
+          <HeroCanvas />
+        </div>
+      </Suspense>
+      <div className="md:pl-[232px] relative z-[1]">{renderRoute()}</div>
     </>
   )
 }

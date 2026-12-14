@@ -12,7 +12,7 @@ const sections = [
 
 export default function NowPage() {
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-28 pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-[color-mix(in_oklch,var(--bg)_62%,transparent)] pt-28 pb-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-grid pointer-events-none opacity-30" />
       <div className="absolute inset-0 bg-radial-accent pointer-events-none" />
 

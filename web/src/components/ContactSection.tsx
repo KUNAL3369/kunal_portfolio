@@ -50,13 +50,13 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative py-20 md:py-28 border-t border-[var(--border-soft)] bg-[var(--bg)]">
+    <section id="contact" className="relative py-20 md:py-28 border-t border-[var(--border-soft)] bg-[color-mix(in_oklch,var(--bg)_62%,transparent)]">
       <div id="about" className="absolute -top-20 left-0" />
 
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-12 items-start">
           <div>
-            <p className="text-[13px] font-medium text-[#34D399] mb-3">
+            <p className="text-[13px] font-medium text-[#e8a35e] mb-3">
               Contact
             </p>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.06] text-[var(--fg-soft)]">
@@ -75,7 +75,7 @@ export default function ContactSection() {
                     href={l.href}
                     target={l.external ? '_blank' : undefined}
                     rel={l.external ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5"
+                    className="group flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.3)] hover:-translate-y-0.5"
                   >
                     <Icon size={16} className="text-[var(--fg-muted-3)] group-hover:text-[var(--fg)] transition-colors shrink-0" />
                     <span className="text-sm font-medium text-[var(--fg-soft)] truncate">{l.label}</span>
@@ -89,9 +89,9 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 text-left"
+                className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.3)] hover:-translate-y-0.5 text-left"
               >
-                {copied ? <Check size={16} className="text-[#34D399] shrink-0" /> : <Copy size={16} className="text-[var(--fg-muted-3)] shrink-0" />}
+                {copied ? <Check size={16} className="text-[#e8a35e] shrink-0" /> : <Copy size={16} className="text-[var(--fg-muted-3)] shrink-0" />}
                 <span className="text-sm font-medium text-[var(--fg-soft)]">
                   {copied ? 'Email copied' : 'Copy email address'}
                 </span>
@@ -100,7 +100,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={() => setResumeOpen(true)}
-                className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#34D399] hover:shadow-[0_0_16px_rgba(52,211,153,0.3)] hover:-translate-y-0.5 text-left"
+                className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 bg-[var(--surface)] border border-[var(--border)] hover:border-[#e8a35e] hover:shadow-[0_0_16px_rgba(232,163,94,0.3)] hover:-translate-y-0.5 text-left"
               >
                 <Eye size={16} className="text-[var(--fg-muted-3)] shrink-0" />
                 <span className="text-sm font-medium text-[var(--fg-soft)]">Preview Résumé</span>
@@ -143,7 +143,7 @@ export default function ContactSection() {
                 onChange={e => setName(e.target.value)}
                 placeholder="Your name"
                 autoComplete="name"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#34D399] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#e8a35e] focus:outline-none"
               />
             </div>
 
@@ -159,7 +159,7 @@ export default function ContactSection() {
                 onChange={e => setEmail(e.target.value)}
                 placeholder="you@company.com"
                 autoComplete="email"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#34D399] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#e8a35e] focus:outline-none"
               />
             </div>
 
@@ -174,13 +174,13 @@ export default function ContactSection() {
                 value={message}
                 onChange={e => setMessage(e.target.value)}
                 placeholder="Role, team, or project details"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#34D399] focus:outline-none resize-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:border-[#e8a35e] focus:outline-none resize-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#34D399] hover:bg-[#4ADE80] text-[#090B10] text-sm font-semibold shadow-[0_0_14px_rgba(52,211,153,0.25)] hover:shadow-[0_0_22px_rgba(52,211,153,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#e8a35e] hover:bg-[#f0b375] text-[#090B10] text-sm font-semibold shadow-[0_0_14px_rgba(232,163,94,0.25)] hover:shadow-[0_0_22px_rgba(232,163,94,0.5)] hover:-translate-y-0.5 transition-all duration-300"
             >
               <Send size={14} strokeWidth={1.5} />
               <span>Send message</span>
@@ -190,7 +190,7 @@ export default function ContactSection() {
               <p
                 role="status"
                 aria-live="polite"
-                className={`text-xs ${status.ok ? 'text-[#34D399]' : 'text-[#FBBF24]'}`}
+                className={`text-xs ${status.ok ? 'text-[#e8a35e]' : 'text-[#FBBF24]'}`}
               >
                 {status.text}
               </p>

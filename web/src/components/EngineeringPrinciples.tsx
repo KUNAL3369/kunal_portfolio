@@ -9,12 +9,12 @@ const principles = [
 
 export default function EngineeringPrinciples() {
   return (
-    <section id="principles" className="py-14 md:py-20 bg-[var(--bg)] border-t border-[var(--border-soft)]">
+    <section id="principles" className="py-14 md:py-20 bg-[color-mix(in_oklch,var(--bg)_62%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <p className="text-[13px] font-medium text-[#34D399]">Engineering Approach</p>
+              <p className="text-[13px] font-medium text-[#e8a35e]">Engineering Approach</p>
               <h2 className="text-2xl md:text-4xl font-semibold tracking-[-0.02em] leading-tight mt-2 text-[var(--fg)]">
                 How I Build
               </h2>

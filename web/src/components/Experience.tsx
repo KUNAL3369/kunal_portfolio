@@ -3,7 +3,7 @@ import { MapPin } from 'lucide-react'
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 md:py-24 bg-[var(--bg-experience)] border-t border-[var(--border-soft)]">
+    <section id="experience" className="py-20 md:py-24 bg-[color-mix(in_oklch,var(--bg-experience)_65%,transparent)] border-t border-[var(--border-soft)]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="mb-10 md:mb-12">
           <p className="text-[13px] font-medium text-[#22D3EE]">Experience</p>
@@ -25,7 +25,7 @@ export default function Experience() {
               <span
                 aria-hidden
                 className={`absolute -left-[25px] md:-left-[33px] top-8 w-2.5 h-2.5 rounded-full ring-4 ring-[var(--bg-experience)] ${
-                  exp.current ? 'bg-[#34D399]' : 'bg-[var(--fg-muted)]'
+                  exp.current ? 'bg-[#e8a35e]' : 'bg-[var(--fg-muted)]'
                 }`}
               />
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
@@ -33,7 +33,7 @@ export default function Experience() {
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <h3 className="text-xl font-semibold text-[var(--fg)]">{exp.role}</h3>
                     {exp.current && (
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#34D399]/12 text-[#34D399]">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#e8a35e]/12 text-[#e8a35e]">
                         Current
                       </span>
                     )}

@@ -6,7 +6,7 @@ import ArchitectureGraph from './ArchitectureGraph'
 import ArchitecturePopover from './ArchitecturePopover'
 
 const statusColors: Record<string, string> = {
-  shipped: '#34D399',
+  shipped: '#e8a35e',
   testing: '#FBBF24',
   building: '#FBBF24',
 }
